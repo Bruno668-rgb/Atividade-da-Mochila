@@ -1,4 +1,5 @@
 import random
+from config import itens, CAPACIDADE
 #Lista de todos os itens ambos com seus valores e pesos;
 
 itens=[
@@ -19,12 +20,12 @@ def fitness(solucao):
     return valor
     
 def pesoTotal(solucao):
-    return sum(itens[i][1] for i in range(len(solucao)) if solucao[i] == 1)
+    return sum(itens[i][1] for i in range(len(solucao)) if solucao[i] == 1) #Este for i in range (len(...)) --> Ele serve como um loop que percorre todos os itens que estão sendo declarados como sulucao#
 
 def reparar(solucao):
 #Remove os itens até eles respeitarem a capacidade (itens aleatorios)#
     while pesoTotal(solucao) > CAPACIDADE:
-        idx = random.choice([i for i in range(len(solucao)) if solucao[i] == 1])
+        idx = random.choice([i for i in range(len(solucao)) if solucao[i] == 1]) 
         solucao[idx] = 0
     return solucao
 
@@ -58,7 +59,7 @@ def HC():
         interacoes += 1
     return solucao, melhor, pesoTotal(solucao)
     
-#Parte de teste onde mostra os valores que tiveram o melhor resultado
+#Parte de teste mostra os melhores resultados#
 solucao, valor, peso = HC()
 print("Melhor solução encontrada:", solucao)
 print("Valor total:", valor)
